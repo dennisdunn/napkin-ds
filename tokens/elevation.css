@@ -26,10 +26,10 @@
   --shadow-none: none;
 
   /* motion — quick and slightly imprecise */
-  --ease-sketch: cubic-bezier(.2, .8, .3, 1);
-  --dur-fast: 90ms;
-  --dur: 140ms;
-  --tilt-1: -0.4deg;
-  --tilt-2: 0.7deg;
-  --tilt-3: -1.2deg;
+  --ease-sketch: cubic-bezier(.2, .8, .3, 1); /* @kind other */
+  --dur-fast: 90ms; /* @kind other */
+  --dur: 140ms; /* @kind other */
+  --tilt-1: -0.4deg; /* @kind other */
+  --tilt-2: 0.7deg; /* @kind other */
+  --tilt-3: -1.2deg; /* @kind other */
 }

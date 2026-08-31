@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Review sheet" description="A napkin sheet for a design review: title in the display hand, stamped 'Not final', cards for the structure and red-pen questions in the margin." -->
+<helmet><script src="./ds-base.js"></script><style>html,body{margin:0}</style></helmet>
+<div class="sk-napkin" style="min-height:100vh;padding:34px;box-sizing:border-box;font:var(--type-body);color:var(--text-body)">
+<div style="max-width:1040px;margin:0 auto">
+<x-import component-from-global-scope="NapkinDesignSystem_f40176.NapkinSheet" hint-size="100%,640px">
+<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:24px">
+<div>
+<div style="font:var(--weight-bold) var(--text-4xl)/1 var(--font-display);color:var(--text-heading)">Checkout, step 2</div>
+<div style="margin-top:6px;font:var(--type-body);color:var(--text-muted)">Structure only &mdash; nothing here is styled yet.</div>
+</div>
+<x-import component-from-global-scope="NapkinDesignSystem_f40176.Stamp" hint-size="120px,34px">Not final</x-import>
+</div>
+<div style="height:24px"></div>
+<div style="display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start">
+<x-import component-from-global-scope="NapkinDesignSystem_f40176.Card" hint-size="100%,300px" title="Delivery">
+<div style="display:grid;gap:16px">
+<x-import component-from-global-scope="NapkinDesignSystem_f40176.Field" hint-size="100%,60px" label="Name">
+<x-import component-from-global-scope="NapkinDesignSystem_f40176.Input" hint-size="100%,38px" placeholder="Ada Okoro"></x-import>
+</x-import>
+<x-import component-from-global-scope="NapkinDesignSystem_f40176.Field" hint-size="100%,60px" label="Address">
+<x-import component-from-global-scope="NapkinDesignSystem_f40176.Textarea" hint-size="100%,72px" placeholder="14 Fold Street"></x-import>
+</x-import>
+<div style="display:flex;align-items:center;gap:14px">
+<x-import component-from-global-scope="NapkinDesignSystem_f40176.Button" hint-size="120px,38px">Continue</x-import>
+<x-import component-from-global-scope="NapkinDesignSystem_f40176.Annotation" hint-size="200px,20px" arrow="left">do we need this step?</x-import>
+</div>
+</div>
+</x-import>
+<div style="display:grid;gap:24px">
+<x-import component-from-global-scope="NapkinDesignSystem_f40176.Card" hint-size="100%,180px" title="Summary">
+<div style="display:grid;gap:10px">
+<div style="display:flex;justify-content:space-between"><span>2 items</span><span style="font-family:var(--font-mono)">$84.00</span></div>
+<div style="display:flex;justify-content:space-between"><span>Delivery</span><span style="font-family:var(--font-mono)">$6.00</span></div>
+<div style="display:flex;justify-content:space-between;color:var(--text-heading)"><span>Total</span><span style="font-family:var(--font-mono)">$90.00</span></div>
+<x-import component-from-global-scope="NapkinDesignSystem_f40176.Badge" hint-size="90px,22px" tone="caution">Estimate</x-import>
+</div>
+</x-import>
+<x-import component-from-global-scope="NapkinDesignSystem_f40176.Placeholder" hint-size="100%,150px" label="Map of the drop point" height="150"></x-import>
+<x-import component-from-global-scope="NapkinDesignSystem_f40176.Annotation" hint-size="220px,20px" arrow="up">who can edit this later?</x-import>
+</div>
+</div>
+</x-import>
+</div>
+</div>
+</x-dc>
+</body>
+</html>

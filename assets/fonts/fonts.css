@@ -1,9 +1,7 @@
-/* Self-hosted webfonts.
-   Each family is declared under a "… Local" name and sits FIRST in the stacks in
-   tokens/typography.css, ahead of the CDN copy. So: if the .woff2 files are present
-   they are used and nothing is fetched from Google; if they are missing the CDN line
-   covers it; delete that line and you are fully offline.
-   Run ./fetch-fonts.sh once to populate the files — see README.md here. */
+/* Self-hosted webfonts — the .woff2 files sit beside this file, so nothing is
+   fetched from Google at render time. Each family is declared under a "… Local"
+   name and sits FIRST in the stacks in tokens/typography.css.
+   All three families are SIL Open Font License 1.1. */
 
 /* Caveat — display hand: titles, annotations, the wordmark */
 @font-face {

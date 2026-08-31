@@ -18,14 +18,21 @@ grey?", and the iteration you needed never happens.
 
 ## Sources
 
-No brand, codebase, Figma file or screenshots were supplied — this system was authored from
-the written brief ("wireframe mockup, sketchy icons, hand-drawn letter fonts, drawn borders,
-ballpoint pen on a napkin"). Everything is therefore invented to the brief rather than
-recovered from a source, with two external dependencies, both flagged under **Caveats**:
+The whole system was imported from its GitHub repository:
 
-- **Type:** Caveat, Kalam and Cutive Mono, self-hosted from `assets/fonts/` (run
-  `sh assets/fonts/fetch-fonts.sh` once to populate the `.woff2` files), with a Google
-  Fonts line as a temporary safety net.
+- **https://github.com/dennisdunn/napkin-ds** (branch `main`) — tokens, components,
+  guidelines, UI kits, slides and logos all come from there verbatim. Explore that repo
+  directly for the fullest picture; `github.md` at this project's root records the sync
+  point and a screen map so the import can be refreshed.
+
+Upstream, no brand, codebase, Figma file or screenshots were supplied — the system was
+authored from a written brief ("wireframe mockup, sketchy icons, hand-drawn letter fonts,
+drawn borders, ballpoint pen on a napkin"). Everything is therefore invented to the brief
+rather than recovered from a client source, with two external dependencies, both flagged
+under **Caveats**:
+
+- **Type:** Caveat, Kalam and Cutive Mono, self-hosted from `assets/fonts/` — the `.woff2`
+  binaries are present, so type needs no network.
 - **Icons:** Lucide, served from `unpkg.com/lucide-static`, roughened at runtime by an SVG
   turbulence filter.
 
@@ -144,11 +151,16 @@ a filter rather than a drawing.
 
 ## ICONOGRAPHY
 
-- **Lucide** (`unpkg.com/lucide-static@0.474.0`) is the icon set, pulled per-glyph as an SVG
-  mask so it takes `currentColor`, then pushed through `#sk-rough` so the strokes wobble.
+- **Lucide** is the icon set, **self-hosted in `assets/icons/`** (45 glyphs, ISC licence —
+  `assets/icons/LICENSE`). Each is pulled per-glyph as an SVG mask so it takes
+  `currentColor`, then pushed through `#sk-rough` so the strokes wobble. Nothing is fetched
+  from a CDN. `Icon.jsx` finds the folder by looking at whichever of `_ds_bundle.js` or
+  `styles.css` the page loaded, so it resolves at any nesting depth.
   This is a **flagged substitution**: no hand-drawn open icon set exists at Lucide's
   coverage, and drawing 200 icons by hand would have produced a worse, inconsistent set.
   Send me a sketchy icon font and I'll swap it in — only `Icon.jsx` changes.
+- **Need a glyph that isn't there?** Drop the Lucide SVG into `assets/icons/` under its
+  Lucide name and `<Icon name="…" />` picks it up. The 45 shipped cover the kits and slides.
 - Always via `<Icon name="…" />`. Never inline an SVG icon in a screen: the filter and
   sizing rules live in the component.
 - Sizes: 16 inline, 20 default, 24 navigation, 26–32 feature/empty states. Icons are
@@ -176,7 +188,7 @@ a filter rather than a drawing.
 | --- | --- |
 | `styles.css` | Global entry point — `@import`s only. Consumers link this one file. |
 | `tokens/colors.css` | Napkin paper, ballpoint pressures, ink washes, other pens, semantic aliases. |
-| `tokens/typography.css` | Google Fonts import, three hands, size scale, semantic type shorthands. |
+| `tokens/typography.css` | Self-hosted font import, three hands, size scale, semantic type shorthands. |
 | `tokens/spacing.css` | Spacing steps, control heights, layout metrics. |
 | `tokens/elevation.css` | Border widths, wobble radii, offset shadows, motion, tilts. |
 | `tokens/sketch.css` | The look itself: `.sk-napkin`, `.sk-napkin-sheet`, `.sk-box`, `.sk-rough`, `.sk-marker`, `.sk-graph`. |
@@ -189,7 +201,12 @@ a filter rather than a drawing.
 | `ui_kits/app/` | Click-through app mock: overview, jobs, job detail, settings. |
 | `ui_kits/website/` | Marketing site, pricing, and three phone screens. |
 | `slides/` | Six review-deck layouts at 1280×720 (see `slides/README.md`). |
-| `assets/` | `logo.svg`, `logo-wordmark.svg`, `logo-mono.svg`. |
+| `templates/review-sheet/` | Template: a stamped review sheet with cards, a form and margin notes. |
+| `templates/app-mock/` | Template: the click-through app mock (overview, jobs, job detail, settings). |
+| `templates/site-mock/` | Template: the click-through marketing site (landing, pricing, phone screens). |
+| `thumbnail.html` | The system's homepage tile. |
+| `github.md` | Source repo, last sync, screen map. |
+| `assets/` | Logos, `fonts/` (five self-hosted `.woff2`), `icons/` (45 Lucide SVGs). |
 | `package.json`, `LICENSE`, `.gitignore`, `CONTRIBUTING.md` | GitHub distribution (MIT). |
 | `SKILL.md` | Agent-skill entry point. |
 
@@ -245,17 +262,15 @@ Drop the whole directory into `.claude/skills/napkin-design/`.
 
 ## CAVEATS
 
-- **Fonts are chosen substitutions, and the binaries are not in the repo.** Caveat / Kalam /
-  Cutive Mono are matches for "ballpoint handwriting", not files you supplied. The system is
-  wired for self-hosting — `assets/fonts/fonts.css` declares each family under a "… Local"
-  name, first in every stack — but the `.woff2` files could not be downloaded from this
-  environment. Run `sh assets/fonts/fetch-fonts.sh` once, commit the five files (all three
-  families are OFL 1.1, so redistribution is allowed), then delete the labelled CDN
-  `@import` in `tokens/typography.css`. Until then the CDN copy renders and everything looks
-  correct.
+- **Fonts are chosen substitutions.** Caveat / Kalam / Cutive Mono are matches for
+  "ballpoint handwriting", not files anyone supplied. The five `.woff2` binaries are now
+  committed in `assets/fonts/` (all OFL 1.1) and the CDN import has been removed, so the
+  system is fully offline — but if you have a real hand, swapping the three `src` values in
+  `assets/fonts/fonts.css` is the whole job.
 - **Icons are Lucide, roughened at runtime**, loaded from unpkg per glyph. Also a CDN
   dependency, and also swappable.
-- **No logo, no imagery, no photography** — none were provided and none were invented.
+- **The logo is the system's own** (a drawn napkin), not a client mark. No client imagery or
+  photography exists here and none was invented.
 - **The slide template is invented to the brief**, not derived from a deck you supplied —
   six layouts that suit a design review. Send me a real deck and I'll match its structure.
 - **Two wordmarks ship on purpose.** `logo-wordmark.svg` sets "Napkin" as live Caveat text

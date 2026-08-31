@@ -1,11 +1,7 @@
 /* Type — all hand-lettered. No neutral UI typeface anywhere: the
    handwriting IS the "this is not final" signal.
-   Fonts are self-hosted: see assets/fonts/README.md — run fetch-fonts.sh once
-   to populate the .woff2 files. */
+   Fonts are self-hosted from assets/fonts/ — no network dependency. */
 @import url("../assets/fonts/fonts.css");
-/* CDN fallback, used only while the self-hosted .woff2 files are absent.
-   Delete this line once assets/fonts/*.woff2 exist to remove the network dependency. */
-@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Kalam:wght@300;400;700&family=Cutive+Mono&display=swap");
 
 :root {
   /* stacks */

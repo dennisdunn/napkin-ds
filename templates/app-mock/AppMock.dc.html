@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="App mock" description="Click-through workspace sketch: sidebar, top bar, breadcrumbs and four screens — overview, jobs, job detail, settings — all on a napkin sheet." -->
+<helmet><script src="./ds-base.js"></script><style>html,body{margin:0;min-height:100%}</style></helmet>
+<div class="sk-napkin" style="min-height:100vh;background-color:#e9e4d8;padding:26px;box-sizing:border-box;font:var(--type-body);color:var(--text-body)">
+<div style="max-width:1228px;margin:0 auto">
+<x-import component-from-global-scope="NapkinDesignSystem_f40176.AppShell" hint-size="100%,700px" view="{{ navView }}" crumbs="{{ crumbs }}" onNavigate="{{ go }}">
+<sc-if value="{{ isOverview }}" hint-placeholder-val="{{ true }}">
+<x-import component-from-global-scope="NapkinDesignSystem_f40176.OverviewScreen" hint-size="100%,560px" onOpenJob="{{ openJob }}"></x-import>
+</sc-if>
+<sc-if value="{{ isJobs }}">
+<x-import component-from-global-scope="NapkinDesignSystem_f40176.JobsScreen" hint-size="100%,560px" onOpenJob="{{ openJob }}"></x-import>
+</sc-if>
+<sc-if value="{{ isDetail }}">
+<x-import component-from-global-scope="NapkinDesignSystem_f40176.JobDetailScreen" hint-size="100%,560px" onSave="{{ postNote }}" onDelete="{{ backToJobs }}"></x-import>
+</sc-if>
+<sc-if value="{{ isSettings }}">
+<x-import component-from-global-scope="NapkinDesignSystem_f40176.SettingsScreen" hint-size="100%,560px"></x-import>
+</sc-if>
+<sc-if value="{{ isBlank }}">
+<div style="font:var(--type-body);color:var(--text-muted)">Not drawn yet &mdash; this screen is out of scope for the mock.</div>
+</sc-if>
+</x-import>
+</div>
+<sc-if value="{{ toast }}">
+<div style="position:fixed;left:34px;bottom:28px;z-index:80">
+<x-import component-from-global-scope="NapkinDesignSystem_f40176.Toast" hint-size="260px,54px" tone="ok" title="Note posted" onDismiss="{{ hideToast }}"></x-import>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const CRUMBS = {
+  overview: ["Northpoint", "Overview"],
+  jobs: ["Northpoint", "Jobs"],
+  detail: ["Northpoint", "Jobs", "Meridian rebrand"],
+  clients: ["Northpoint", "Clients"],
+  invoices: ["Northpoint", "Invoices"],
+  settings: ["Northpoint", "Settings"],
+};
+class Component extends DCLogic {
+  state = { view: "overview", toast: false };
+  show(view) { this.setState({ view }); }
+  renderVals() {
+    const v = this.state.view;
+    return {
+      navView: v === "detail" ? "jobs" : v,
+      crumbs: CRUMBS[v] || ["Northpoint"],
+      go: (next) => this.show(next),
+      openJob: () => this.show("detail"),
+      backToJobs: () => this.show("jobs"),
+      postNote: () => this.setState({ toast: true }),
+      hideToast: () => this.setState({ toast: false }),
+      toast: this.state.toast,
+      isOverview: v === "overview",
+      isJobs: v === "jobs",
+      isDetail: v === "detail",
+      isSettings: v === "settings",
+      isBlank: !["overview", "jobs", "detail", "settings"].includes(v),
+    };
+  }
+}
+</script>
+</body>
+</html>
