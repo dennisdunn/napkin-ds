@@ -15,6 +15,10 @@ this system was authored in. Fetch them once:
 sh assets/fonts/fetch-fonts.sh
 ```
 
+The script reports each file as it lands and verifies the bytes are really woff2. If a
+download fails it tells you and exits non-zero — grab those families by hand from
+fonts.google.com, convert the `.ttf` to `.woff2`, and name them as below.
+
 That writes five files:
 
 | File | Family | Weight |
