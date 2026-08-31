@@ -1,0 +1,37 @@
+{
+  "name": "napkin-design-system",
+  "version": "0.1.0",
+  "description": "A design system that looks like a product sketched in ballpoint pen on a paper napkin — so clients read mockups as proposals, not finished designs.",
+  "keywords": ["design-system", "wireframe", "sketch", "mockup", "napkin", "prototyping", "css-tokens", "react"],
+  "license": "MIT",
+  "type": "module",
+  "main": "styles.css",
+  "style": "styles.css",
+  "exports": {
+    ".": "./styles.css",
+    "./styles.css": "./styles.css",
+    "./tokens/*": "./tokens/*",
+    "./components/*": "./components/*",
+    "./assets/*": "./assets/*"
+  },
+  "sideEffects": ["*.css"],
+  "files": [
+    "styles.css",
+    "tokens",
+    "components",
+    "guidelines",
+    "ui_kits",
+    "slides",
+    "assets",
+    "readme.md",
+    "SKILL.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "react": ">=17"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/USER/napkin-design-system.git"
+  }
+}

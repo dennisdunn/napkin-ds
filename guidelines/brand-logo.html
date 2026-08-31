@@ -1,0 +1,17 @@
+<!-- @dsCard group="Brand" viewport="700x230" name="Logo" subtitle="Napkin mark, wordmark (live text and outlined) and mono" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  html,body{margin:0}
+  body{padding:18px 20px;background-color:var(--napkin-1);box-sizing:border-box;min-height:230px;display:flex;align-items:center;gap:36px;flex-wrap:wrap}
+  .cell{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+  .nm{font:var(--type-caption);color:var(--text-muted)}
+  .dark{background:var(--ink-1);padding:12px 16px;border-radius:var(--radius-b);color:var(--napkin-0)}
+</style></head>
+<body class="sk-napkin">
+  <div class="cell"><img src="../assets/logo.svg" width="58" alt="Napkin mark"><span class="nm">logo.svg</span></div>
+  <div class="cell"><img src="../assets/logo-wordmark.svg" width="230" alt="Napkin wordmark"><span class="nm">logo-wordmark.svg</span></div>
+  <div class="cell"><img src="../assets/logo-wordmark-paths.svg" width="230" alt="Napkin wordmark, outlined"><span class="nm">logo-wordmark-paths.svg &middot; no font needed</span></div>
+  <div class="cell"><span class="dark"><img src="../assets/logo-mono.svg" width="46" alt="Napkin mark, mono" style="filter:invert(1)"></span><span class="nm">logo-mono.svg &middot; currentColor</span></div>
+</body></html>

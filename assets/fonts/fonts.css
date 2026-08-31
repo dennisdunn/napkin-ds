@@ -1,0 +1,48 @@
+/* Self-hosted webfonts.
+   Each family is declared under a "… Local" name and sits FIRST in the stacks in
+   tokens/typography.css, ahead of the CDN copy. So: if the .woff2 files are present
+   they are used and nothing is fetched from Google; if they are missing the CDN line
+   covers it; delete that line and you are fully offline.
+   Run ./fetch-fonts.sh once to populate the files — see README.md here. */
+
+/* Caveat — display hand: titles, annotations, the wordmark */
+@font-face {
+  font-family: "Caveat Local";
+  src: url("caveat-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F, U+2190-2193, U+2212, U+2215;
+}
+
+/* Kalam — interface hand: body, labels, hints */
+@font-face {
+  font-family: "Kalam Local";
+  src: url("kalam-300-latin.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Kalam Local";
+  src: url("kalam-400-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Kalam Local";
+  src: url("kalam-700-latin.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Cutive Mono — data hand: counts, codes, timestamps */
+@font-face {
+  font-family: "Cutive Mono Local";
+  src: url("cutive-mono-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

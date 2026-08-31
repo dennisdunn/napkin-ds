@@ -1,0 +1,77 @@
+<!-- @dsCard group="App" viewport="1280x760" name="Northpoint app" subtitle="Click-through workspace mock: overview, jobs, job detail, settings" -->
+<!-- @startingPoint section="Screens" subtitle="App shell with sidebar, top bar and napkin sheet" viewport="1280x760" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Northpoint &mdash; napkin mock</title>
+<link rel="stylesheet" href="../../styles.css">
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  html,body{margin:0;min-height:100%}
+  body{background-color:#e9e4d8;padding:26px;box-sizing:border-box;font:var(--type-body);color:var(--text-body)}
+  #root{max-width:1228px;margin:0 auto}
+</style></head>
+<body class="sk-napkin">
+<div id="root"></div>
+<script type="text/babel">
+const DS = (function(){
+  for (const k of Object.keys(window)) {
+    const v = window[k];
+    if (v && typeof v === "object" && !Array.isArray(v) && typeof v.Button === "function") return v;
+  }
+  return {};
+})();
+const { AppShell, OverviewScreen, JobsScreen, JobDetailScreen, SettingsScreen, Dialog, Toast, Button } = DS;
+
+const CRUMBS = {
+  overview: ["Northpoint", "Overview"],
+  jobs: ["Northpoint", "Jobs"],
+  detail: ["Northpoint", "Jobs", "Meridian rebrand"],
+  clients: ["Northpoint", "Clients"],
+  invoices: ["Northpoint", "Invoices"],
+  settings: ["Northpoint", "Settings"],
+};
+
+function App() {
+  const [view, setView] = React.useState("overview");
+  const [confirm, setConfirm] = React.useState(false);
+  const [toast, setToast] = React.useState(null);
+  React.useEffect(() => {
+    if (!toast) return;
+    const t = setTimeout(() => setToast(null), 2600);
+    return () => clearTimeout(t);
+  }, [toast]);
+
+  let screen;
+  if (view === "overview") screen = <OverviewScreen onOpenJob={() => setView("detail")} />;
+  else if (view === "jobs") screen = <JobsScreen onOpenJob={() => setView("detail")} />;
+  else if (view === "detail") screen = <JobDetailScreen onDelete={() => setConfirm(true)} onSave={() => setToast("Note posted")} />;
+  else if (view === "settings") screen = <SettingsScreen />;
+  else screen = <div style={{ font: "var(--type-body)", color: "var(--text-muted)" }}>Not drawn yet &mdash; this screen is out of scope for the mock.</div>;
+
+  return (
+    <div style={{ position: "relative" }}>
+      <AppShell view={view === "detail" ? "jobs" : view} crumbs={CRUMBS[view === "detail" ? "detail" : view]} onNavigate={setView}>
+        {screen}
+      </AppShell>
+      {confirm && (
+        <Dialog title="Delete job?" subtitle="Meridian rebrand" width={400} onClose={() => setConfirm(false)}
+          footer={<>
+            <Button variant="ghost" onClick={() => setConfirm(false)}>Cancel</Button>
+            <Button variant="danger" onClick={() => { setConfirm(false); setView("jobs"); setToast("Job deleted"); }}>Delete</Button>
+          </>}>
+          <p style={{ margin: 0, font: "var(--type-body)" }}>This removes all 14 files. It can&rsquo;t be undone.</p>
+        </Dialog>
+      )}
+      {toast && (
+        <div style={{ position: "fixed", left: 34, bottom: 28, zIndex: 80 }}>
+          <Toast tone="ok" title={toast} onDismiss={() => setToast(null)} />
+        </div>
+      )}
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body></html>

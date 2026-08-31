@@ -1,0 +1,35 @@
+/* Borders, wobble radii, shadows, motion.
+   Nothing is smooth. Ballpoint skips and doubles back, so radii are
+   asymmetric and "elevation" is the napkin lifting off the table —
+   never a soft UI shadow. */
+:root {
+  --border-hair: 1px;
+  --border-1: 2px;
+  --border-2: 3px;
+  --border-heavy: 4px;
+
+  /* hand-drawn radii — asymmetric horizontal/vertical pairs */
+  --radius-a: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --radius-b: 15px 225px 15px 255px / 255px 15px 225px 15px;
+  --radius-c: 125px 10px 20px 185px / 25px 205px 205px 25px;
+  --radius-blob: 40px 12px 30px 18px / 18px 30px 12px 40px;
+  --radius-pill: 999px;
+  --radius-flat: 2px;
+
+  /* "shadows" — a second pen pass, offset, never blurred */
+  --shadow-sketch-sm: 2px 2px 0 var(--ink-4);
+  --shadow-sketch: 3px 3px 0 var(--ink-4);
+  --shadow-sketch-ink: 3px 3px 0 var(--ink-1);
+  --shadow-lifted: 5px 6px 0 var(--ink-4);
+  /* the napkin itself, sitting on a table — the one soft shadow allowed */
+  --shadow-napkin: 0 10px 30px rgba(60, 50, 30, 0.12), 0 2px 6px rgba(60, 50, 30, 0.06);
+  --shadow-none: none;
+
+  /* motion — quick and slightly imprecise */
+  --ease-sketch: cubic-bezier(.2, .8, .3, 1);
+  --dur-fast: 90ms;
+  --dur: 140ms;
+  --tilt-1: -0.4deg;
+  --tilt-2: 0.7deg;
+  --tilt-3: -1.2deg;
+}

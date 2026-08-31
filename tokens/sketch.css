@@ -1,0 +1,97 @@
+/* Sketch utilities — the ballpoint-on-napkin look itself.
+   Three mechanisms, used together:
+   1. asymmetric border-radius  -> a box that was drawn, not snapped
+   2. an SVG turbulence filter  -> stroke wobble and pen skip
+   3. the napkin surface        -> soft quilted paper under everything */
+
+.sk-box {
+  border: var(--border-1) solid var(--stroke-ink);
+  border-radius: var(--radius-a);
+  background: var(--surface-card);
+}
+.sk-box--b { border-radius: var(--radius-b); }
+.sk-box--c { border-radius: var(--radius-c); }
+.sk-box--soft { border-color: var(--stroke-soft); }
+.sk-box--dashed { border-style: dashed; }
+
+/* the second pass — an offset outline, like a line gone over twice */
+.sk-double { position: relative; }
+.sk-double::after {
+  content: "";
+  position: absolute;
+  inset: -4px -3px -2px -4px;
+  border: var(--border-hair) solid var(--stroke-soft);
+  border-radius: var(--radius-b);
+  pointer-events: none;
+  opacity: .75;
+}
+
+.sk-rough { filter: url(#sk-rough); }
+.sk-rough-strong { filter: url(#sk-rough-strong); }
+
+.sk-rule {
+  height: 0;
+  border: 0;
+  border-top: var(--border-1) solid var(--stroke-soft);
+  border-radius: var(--radius-flat);
+}
+
+.sk-strike { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--pen-red); }
+
+/* gone-over-twice emphasis: an ink wash behind the words */
+.sk-marker {
+  background: linear-gradient(100deg, transparent 1%, var(--ink-wash) 2%, var(--ink-wash) 97%, transparent 99%);
+  padding: 0 .18em;
+  border-radius: 4px 12px 6px 10px;
+}
+
+/* THE NAPKIN — soft white paper with quilted embossing.
+   Put this on the page body or on the sheet the mock sits on. */
+.sk-napkin {
+  background-color: var(--napkin-1);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(120, 105, 75, .05) 0 1px, transparent 1px 13px),
+    repeating-linear-gradient(90deg, rgba(120, 105, 75, .05) 0 1px, transparent 1px 13px),
+    radial-gradient(rgba(150, 135, 100, .07) 1px, transparent 1.2px);
+  background-size: 13px 13px, 13px 13px, 5px 5px;
+}
+
+/* a napkin sheet: quilted border band + scalloped bottom edge */
+.sk-napkin-sheet {
+  position: relative;
+  background-color: var(--napkin-0);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(120, 105, 75, .045) 0 1px, transparent 1px 13px),
+    repeating-linear-gradient(90deg, rgba(120, 105, 75, .045) 0 1px, transparent 1px 13px);
+  background-size: 13px 13px;
+  box-shadow: var(--shadow-napkin);
+}
+.sk-napkin-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px dashed rgba(120, 105, 75, .18);
+  pointer-events: none;
+}
+
+/* faint ruled guide lines, for canvases/boards */
+.sk-graph {
+  background-color: var(--surface-page);
+  background-image:
+    linear-gradient(var(--stroke-hair) 1px, transparent 1px),
+    linear-gradient(90deg, var(--stroke-hair) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.sk-tilt-1 { transform: rotate(var(--tilt-1)); }
+.sk-tilt-2 { transform: rotate(var(--tilt-2)); }
+.sk-tilt-3 { transform: rotate(var(--tilt-3)); }
+
+body.sk-page {
+  margin: 0;
+  background-color: var(--napkin-1);
+  color: var(--text-body);
+  font: var(--type-body);
+}
+a { color: var(--text-link); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+a:hover { color: var(--ink-2); text-decoration-style: wavy; }

@@ -1,0 +1,26 @@
+<!-- @dsCard group="Colors" viewport="700x160" name="The other pens" subtitle="Annotation only — never interface structure" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  html,body{margin:0}
+  body{padding:18px 20px;background-color:var(--napkin-1);color:var(--text-body);font:var(--type-body);box-sizing:border-box;min-height:160px}
+  .row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
+  .sw{display:flex;flex-direction:column;gap:6px;width:104px}
+  .chip{height:52px;border:2px solid var(--stroke-ink);border-radius:var(--radius-b)}
+  .nm{font:var(--type-caption);color:var(--text-heading);font-weight:700}
+  .vl{font:var(--type-data);color:var(--text-muted);font-size:11px}
+</style></head>
+<body class="sk-napkin">
+<div class="row">
+  <div class="sw"><div class="chip" style="background:var(--pen-red)"></div><span class="nm">pen-red</span><span class="vl">#c0392b</span></div>
+  <div class="sw"><div class="chip" style="background:var(--pen-black)"></div><span class="nm">pen-black</span><span class="vl">#2b2823</span></div>
+  <div class="sw"><div class="chip" style="background:var(--pen-green)"></div><span class="nm">pen-green</span><span class="vl">#2f6b4f</span></div>
+  <div class="sw" style="width:260px">
+    <div class="chip" style="background:var(--napkin-0);display:flex;align-items:center;gap:10px;padding:0 12px">
+      <span style="font:700 17px/1.2 var(--font-display);color:var(--pen-red);transform:rotate(-1.2deg)">&#8592; fix this label</span>
+    </div>
+    <span class="nm">In use</span><span class="vl">red = a note to the reviewer</span>
+  </div>
+</div>
+</body></html>

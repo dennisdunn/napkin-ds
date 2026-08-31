@@ -1,0 +1,21 @@
+<!-- @dsCard group="Brand" viewport="700x170" name="Motion & states" subtitle="Hover lifts 1px, press pushes into the paper" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  html,body{margin:0}
+  body{padding:18px 20px;background-color:var(--napkin-1);color:var(--text-body);font:var(--type-body);box-sizing:border-box;min-height:170px}
+  .row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
+  .sw{display:flex;flex-direction:column;gap:6px;width:104px}
+  .chip{height:52px;border:2px solid var(--stroke-ink);border-radius:var(--radius-b)}
+  .nm{font:var(--type-caption);color:var(--text-heading);font-weight:700}
+  .vl{font:var(--type-data);color:var(--text-muted);font-size:11px}
+</style></head>
+<body class="sk-napkin">
+<div class="row" style="align-items:center;gap:18px">
+  <div style="height:40px;display:inline-flex;align-items:center;padding:0 16px;border:2px solid var(--ink-1);border-radius:var(--radius-a);background:var(--ink-1);color:var(--napkin-0);font:700 15px/1 var(--font-ui);box-shadow:var(--shadow-sketch)">rest</div>
+  <div style="height:40px;display:inline-flex;align-items:center;padding:0 16px;border:2px solid var(--ink-1);border-radius:var(--radius-a);background:var(--ink-1);color:var(--napkin-0);font:700 15px/1 var(--font-ui);box-shadow:var(--shadow-lifted);transform:translate(-1px,-1px)">hover</div>
+  <div style="height:40px;display:inline-flex;align-items:center;padding:0 16px;border:2px solid var(--ink-1);border-radius:var(--radius-a);background:var(--ink-1);color:var(--napkin-0);font:700 15px/1 var(--font-ui);transform:translate(2px,2px)">press</div>
+  <span class="vl">140ms &middot; cubic-bezier(.2,.8,.3,1)</span>
+</div>
+</body></html>

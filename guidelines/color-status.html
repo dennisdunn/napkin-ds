@@ -1,0 +1,23 @@
+<!-- @dsCard group="Colors" viewport="700x180" name="Traffic lights" subtitle="Red, amber, green — used with their ordinary meanings, nothing else" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  html,body{margin:0}
+  body{padding:18px 20px;background-color:var(--napkin-1);color:var(--text-body);font:var(--type-body);box-sizing:border-box;min-height:180px}
+  .row{display:flex;gap:16px;flex-wrap:wrap}
+  .sw{display:flex;flex-direction:column;gap:6px;width:150px}
+  .chip{height:52px;border:2px solid var(--stroke-ink);border-radius:var(--radius-b);display:flex;align-items:center;justify-content:center;font:700 13px/1 var(--font-ui);letter-spacing:.1em;text-transform:uppercase}
+  .nm{font:var(--type-caption);color:var(--text-heading);font-weight:700}
+  .vl{font:var(--type-data);color:var(--text-muted);font-size:11px}
+</style></head>
+<body class="sk-napkin">
+<div class="row">
+  <div class="sw"><div class="chip" style="background:var(--status-stop-wash);color:var(--status-stop);border-color:var(--status-stop)">Stop</div><span class="nm">--status-stop</span><span class="vl">#c0392b &middot; blocked, overdue, destructive</span></div>
+  <div class="sw"><div class="chip" style="background:var(--status-caution-wash);color:#8a6208;border-color:var(--status-caution)">Caution</div><span class="nm">--status-caution</span><span class="vl">#d9a021 &middot; at risk, pending, warning</span></div>
+  <div class="sw"><div class="chip" style="background:var(--status-go-wash);color:var(--status-go);border-color:var(--status-go)">Go</div><span class="nm">--status-go</span><span class="vl">#2f6b4f &middot; approved, on track, done</span></div>
+  <div class="sw" style="width:200px;justify-content:center">
+    <span class="vl" style="line-height:1.5">These three hues mean one thing each and are never used decoratively. Everything else in the system is ballpoint blue.</span>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,55 @@
+<!-- @dsCard group="Website" viewport="1240x700" name="Northpoint site" subtitle="Marketing pages and phone screens, drawn on the napkin" -->
+<!-- @startingPoint section="Screens" subtitle="Marketing page on a napkin sheet" viewport="1240x760" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Northpoint site &mdash; napkin mock</title>
+<link rel="stylesheet" href="../../styles.css">
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  html,body{margin:0;min-height:100%}
+  body{background-color:#e9e4d8;padding:26px;box-sizing:border-box;font:var(--type-body);color:var(--text-body)}
+  #root{max-width:1188px;margin:0 auto}
+</style></head>
+<body class="sk-napkin">
+<div id="root"></div>
+<script type="text/babel">
+const DS = (function(){
+  for (const k of Object.keys(window)) {
+    const v = window[k];
+    if (v && typeof v === "object" && !Array.isArray(v) && typeof v.Button === "function") return v;
+  }
+  return {};
+})();
+const { SiteHeader, LandingScreen, PricingScreen, MobileScreens, NapkinSheet, Stamp, TextLines, Heading } = DS;
+
+function AboutScreen() {
+  return (
+    <section style={{ padding: "var(--space-8) var(--space-7)", maxWidth: 620 }}>
+      <Heading level={1}>About</Heading>
+      <div style={{ marginTop: 20 }}><TextLines lines={6} lastWidth="38%" /></div>
+    </section>
+  );
+}
+
+function Site() {
+  const [page, setPage] = React.useState("home");
+  return (
+    <NapkinSheet padding="0" tilt={-0.25} style={{ overflow: "hidden" }}>
+      <span style={{ position: "absolute", top: 16, right: 22, zIndex: 5 }}><Stamp>Not final</Stamp></span>
+      <SiteHeader page={page} onNavigate={setPage} />
+      {page === "home" && <LandingScreen onNavigate={setPage} />}
+      {page === "pricing" && <PricingScreen />}
+      {page === "mobile" && <MobileScreens />}
+      {page === "about" && <AboutScreen />}
+      <footer style={{ borderTop: "var(--border-1) solid var(--stroke-ink)", padding: "var(--space-5) var(--space-7)", display: "flex", justifyContent: "space-between", font: "var(--type-caption)", color: "var(--text-muted)" }}>
+        <span>Northpoint &mdash; sample product, drawn for review</span>
+        <span>Concept v0.3</span>
+      </footer>
+    </NapkinSheet>
+  );
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<Site />);
+</script>
+</body></html>

@@ -1,0 +1,32 @@
+/* Spacing — 4px base. Wireframes are roomier than finished UI so the
+   sketch strokes have somewhere to wobble. */
+:root {
+  --space-0: 0;
+  --space-1: 2px;
+  --space-2: 4px;
+  --space-3: 8px;
+  --space-4: 12px;
+  --space-5: 16px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 48px;
+  --space-9: 64px;
+  --space-10: 96px;
+
+  /* controls */
+  --control-h-sm: 30px;
+  --control-h-md: 40px;
+  --control-h-lg: 50px;
+  --control-pad-x: var(--space-5);
+  --field-gap: var(--space-3);
+
+  /* layout */
+  --gutter: var(--space-6);
+  --section-y: var(--space-9);
+  --container-sm: 720px;
+  --container-md: 1040px;
+  --container-lg: 1280px;
+  --sidebar-w: 232px;
+  --topbar-h: 60px;
+  --measure: 62ch;
+}

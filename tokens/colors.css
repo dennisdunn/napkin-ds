@@ -1,0 +1,68 @@
+/* Colour — one ballpoint pen on a paper napkin.
+   Rule: the blue pen carries ALL structure. A second colour only ever appears
+   because someone picked up a different pen to annotate. */
+:root {
+  /* napkin */
+  --napkin-0: #fefdfa;   /* the white of a fresh napkin */
+  --napkin-1: #faf8f2;   /* page — very slightly warm, soft-fibre */
+  --napkin-2: #f2efe6;   /* fold / filled block */
+  --napkin-3: #e7e2d6;   /* placeholder fill */
+  --napkin-4: #d8d2c3;   /* heavier placeholder, chart fill */
+
+  /* ballpoint blue — the pen, at four pressures */
+  --ink-1: #1b2a6b;      /* pressed hard: borders, headings */
+  --ink-2: #2c3e85;      /* normal stroke: body text */
+  --ink-3: #737fae;      /* light stroke: muted, secondary */
+  --ink-4: #a9b1cd;      /* faded: hairlines, placeholders */
+  --ink-5: #d9dce8;      /* barely there: guide lines, quilting */
+
+  /* ink washes — where a stroke was gone over repeatedly */
+  --ink-wash: rgba(44, 62, 133, 0.12);
+  --ink-wash-strong: rgba(44, 62, 133, 0.22);
+  --ink-blot: rgba(27, 42, 107, 0.30);
+
+  /* the other pens on the table — annotation only */
+  --pen-red: #c0392b;
+  --pen-black: #2b2823;
+  --pen-green: #2f6b4f;
+  --pen-amber: #b8860b;
+  --pen-red-wash: rgba(192, 57, 43, 0.12);
+
+  /* TRAFFIC LIGHTS — the one place colour carries meaning, not decoration.
+     Read exactly as a traffic light does: stop / caution / go. Nothing else
+     in the system may use these three hues. */
+  --status-stop: #c0392b;      /* error, destructive, blocked, overdue */
+  --status-caution: #d9a021;   /* warning, pending, needs a decision */
+  --status-go: #2f6b4f;        /* success, approved, on track */
+  --status-stop-wash: rgba(192, 57, 43, 0.13);
+  --status-caution-wash: rgba(217, 160, 33, 0.20);
+  --status-go-wash: rgba(47, 107, 79, 0.13);
+
+  /* semantic aliases */
+  --surface-page: var(--napkin-1);
+  --surface-card: var(--napkin-0);
+  --surface-fill: var(--napkin-2);
+  --surface-placeholder: var(--napkin-3);
+  --surface-marked: var(--ink-wash);
+  --surface-inverse: var(--ink-1);
+
+  --text-heading: var(--ink-1);
+  --text-body: var(--ink-2);
+  --text-muted: var(--ink-3);
+  --text-placeholder: var(--ink-4);
+  --text-inverse: var(--napkin-0);
+  --text-annotation: var(--pen-red);
+  --text-link: var(--ink-1);
+
+  --stroke-ink: var(--ink-1);
+  --stroke-soft: var(--ink-4);
+  --stroke-hair: var(--ink-5);
+  --stroke-annotation: var(--pen-red);
+
+  --state-hover-fill: var(--ink-wash);
+  --state-active-fill: var(--ink-wash-strong);
+  --state-focus: var(--ink-1);
+  --state-danger: var(--status-stop);
+  --state-warn: var(--status-caution);
+  --state-ok: var(--status-go);
+}

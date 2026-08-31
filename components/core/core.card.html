@@ -1,0 +1,63 @@
+<!-- @dsCard group="Components" viewport="700x300" name="Core" subtitle="Button, IconButton, Badge, Card, Heading, Divider, Icon" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  html,body{margin:0}
+  body{padding:18px 20px;background-color:var(--napkin-1);color:var(--text-body);font:var(--type-body);box-sizing:border-box;min-height:300px}
+  .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+  .col{display:flex;flex-direction:column;gap:12px}
+  .lbl{font:var(--type-caption);color:var(--text-muted);letter-spacing:.08em;text-transform:uppercase}
+</style></head>
+<body class="sk-napkin"><div id="root"></div>
+<script type="text/babel">
+const DS = (function(){
+  for (const k of Object.keys(window)) {
+    const v = window[k];
+    if (v && typeof v === "object" && !Array.isArray(v) && typeof v.Button === "function") return v;
+  }
+  return {};
+})();
+</script>
+<script type="text/babel">
+const { Button, IconButton, Badge, Card, Heading, Divider, Icon } = DS;
+function Demo() {
+  return (
+    <div className="col">
+      <div className="row">
+        <Button variant="primary" icon="plus">New project</Button>
+        <Button variant="secondary" radius="b">Cancel</Button>
+        <Button variant="ghost" iconAfter="arrow-right">Skip</Button>
+        <Button variant="danger" size="sm">Delete</Button>
+        <Button disabled>Disabled</Button>
+      </div>
+      <div className="row">
+        <IconButton icon="pencil" label="Edit" />
+        <IconButton icon="trash-2" label="Delete" size="sm" />
+        <IconButton icon="more-horizontal" label="More" bordered={false} />
+        <Badge>Draft</Badge>
+        <Badge tone="note">Marked</Badge>
+        <Badge tone="todo">Needs copy</Badge>
+        <Badge tone="done">Approved</Badge>
+        <Icon name="coffee" size={22} />
+      </div>
+      <Divider label="Containers" />
+      <div className="row" style={{ alignItems: "flex-start" }}>
+        <Card title="Weekly volume" subtitle="Last 7 days" style={{ width: 240 }}
+          actions={<IconButton icon="more-horizontal" label="More" bordered={false} size="sm" />}>
+          <Heading level={4}>1,204 orders</Heading>
+        </Card>
+        <Card radius="b" tilt={-1} title="Pinned note" style={{ width: 220 }} hoverable>
+          <span style={{ font: "var(--type-caption)", color: "var(--text-muted)" }}>hoverable + tilt</span>
+        </Card>
+      </div>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<Demo />);
+</script>
+</body></html>

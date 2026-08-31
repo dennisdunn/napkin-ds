@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 226 60" width="226" height="60" role="img" aria-label="Napkin Design System">
+  <path d="M10.5 12.2 C 9.6 9.8, 11.8 8.6, 14.2 8.5 L 49.8 7.6 C 52.6 7.5, 54.8 9.4, 54.9 12.2 L 55.8 45.6 C 55.9 48.4, 53.9 50.6, 51.1 50.7 L 14.6 51.8 C 11.8 51.9, 9.7 49.9, 9.6 47.1 Z" fill="#fefdfa" stroke="#1b2a6b" stroke-width="2.6" stroke-linejoin="round"></path>
+  <path d="M15.2 14.4 L 50.2 13.5 L 51 45 L 15 46 Z" fill="none" stroke="#a9b1cd" stroke-width="1" stroke-dasharray="3 3"></path>
+  <path d="M19.5 24.5 C 25 20.5, 30.5 29.5, 36 24.5 S 45.5 20.8, 47 26.4" fill="none" stroke="#1b2a6b" stroke-width="2.4" stroke-linecap="round"></path>
+  <path d="M19.8 33.2 C 26 30.2, 32.5 37.4, 39.5 32.4" fill="none" stroke="#1b2a6b" stroke-width="2.4" stroke-linecap="round"></path>
+  <path d="M20 40.6 C 25.5 39.4, 30 41.2, 34.8 39.8" fill="none" stroke="#1b2a6b" stroke-width="2.4" stroke-linecap="round"></path>
+  <g fill="none" stroke="#1b2a6b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M76 46 C 77.5 34, 80 22, 82.5 13.5 C 87 24, 93 35, 99.5 45.5 C 101 34, 103.5 22.5, 106.5 14"></path>
+    <path d="M126 27.5 C 121 22.5, 113.5 24.5, 112 31.5 C 110.5 39, 116 46, 122 43 C 125 41.5, 126.5 36, 126.5 27"></path>
+    <path d="M126.5 27 C 126 33.5, 126.5 40, 129 45.5"></path>
+    <path d="M137 26.5 C 135.5 38, 134.5 49.5, 134 58.5"></path>
+    <path d="M137.2 31 C 141 24.5, 150.5 24.5, 152 32 C 153.5 40, 145 47.5, 137 41.5"></path>
+    <path d="M164 12.5 C 162.5 24, 161.5 35, 161.5 45.5"></path>
+    <path d="M175.5 27 C 170 31, 165.5 34.5, 161.8 36.5 C 166 37.5, 171 41, 175.5 46"></path>
+    <path d="M185 28.5 C 184 34, 184 40, 185.5 45.5"></path>
+    <path d="M184.8 19 C 185.3 19.2, 185.6 19.6, 185.6 20.1"></path>
+    <path d="M196 46 C 195.5 40, 196 33.5, 197 28"></path>
+    <path d="M197 32.5 C 200.5 25.5, 209.5 25, 211 32.5 C 212 38, 211.5 42, 211 46"></path>
+  </g>
+</svg>

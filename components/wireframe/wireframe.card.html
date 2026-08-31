@@ -1,0 +1,48 @@
+<!-- @dsCard group="Components" viewport="700x340" name="Wireframe" subtitle="NapkinSheet, Placeholder, TextLines, Annotation, Stamp, ChartPlaceholder" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  html,body{margin:0}
+  body{padding:18px 20px;background-color:var(--napkin-1);color:var(--text-body);font:var(--type-body);box-sizing:border-box;min-height:340px}
+  .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+  .col{display:flex;flex-direction:column;gap:12px}
+  .lbl{font:var(--type-caption);color:var(--text-muted);letter-spacing:.08em;text-transform:uppercase}
+</style></head>
+<body class="sk-napkin"><div id="root"></div>
+<script type="text/babel">
+const DS = (function(){
+  for (const k of Object.keys(window)) {
+    const v = window[k];
+    if (v && typeof v === "object" && !Array.isArray(v) && typeof v.Button === "function") return v;
+  }
+  return {};
+})();
+</script>
+<script type="text/babel">
+const { NapkinSheet, Placeholder, TextLines, Annotation, Stamp, ChartPlaceholder, Heading } = DS;
+function Demo() {
+  return (
+    <NapkinSheet tilt={-0.4} padding="20px" style={{ width: 640 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
+        <Heading level={2}>Article page</Heading>
+        <Stamp>Not final</Stamp>
+      </div>
+      <div style={{ display: "grid", gridTemplateColumns: "160px 1fr 1fr", gap: 16, marginTop: 12, alignItems: "start" }}>
+        <Placeholder label="Hero" height={110} />
+        <div className="col" style={{ gap: 10 }}>
+          <TextLines lines={4} lastWidth="52%" />
+          <Annotation arrow="left">copy TBD</Annotation>
+        </div>
+        <ChartPlaceholder kind="area" height={110} label="shape only" />
+      </div>
+    </NapkinSheet>
+  );
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<Demo />);
+</script>
+</body></html>

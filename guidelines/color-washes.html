@@ -1,0 +1,21 @@
+<!-- @dsCard group="Colors" viewport="700x150" name="Ink washes" subtitle="Where the pen went over the same stroke twice" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  html,body{margin:0}
+  body{padding:18px 20px;background-color:var(--napkin-1);color:var(--text-body);font:var(--type-body);box-sizing:border-box;min-height:150px}
+  .row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
+  .sw{display:flex;flex-direction:column;gap:6px;width:104px}
+  .chip{height:52px;border:2px solid var(--stroke-ink);border-radius:var(--radius-b)}
+  .nm{font:var(--type-caption);color:var(--text-heading);font-weight:700}
+  .vl{font:var(--type-data);color:var(--text-muted);font-size:11px}
+</style></head>
+<body class="sk-napkin">
+<div class="row">
+  <div class="sw"><div class="chip" style="background:var(--ink-wash)"></div><span class="nm">ink-wash</span><span class="vl">rgba(44,62,133,.12)</span></div>
+  <div class="sw"><div class="chip" style="background:var(--ink-wash-strong)"></div><span class="nm">ink-wash-strong</span><span class="vl">.22</span></div>
+  <div class="sw"><div class="chip" style="background:var(--ink-blot)"></div><span class="nm">ink-blot</span><span class="vl">.30</span></div>
+  <div class="sw" style="width:200px"><div class="chip" style="background:var(--napkin-0);display:grid;place-items:center"><span class="sk-marker" style="font:var(--type-body)">gone over twice</span></div><span class="nm">.sk-marker</span><span class="vl">emphasis in-line</span></div>
+</div>
+</body></html>
